@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReportRouteImport } from './routes/report'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as OrganizationDashboardRouteImport } from './routes/organization.dashboard'
+import { Route as OrganizationLoginRouteImport } from './routes/organization.login'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportRoute = ReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganizationDashboardRoute = OrganizationDashboardRouteImport.update({
+  id: '/organization/dashboard',
+  path: '/organization/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrganizationLoginRoute = OrganizationLoginRouteImport.update({
+  id: '/organization/login',
+  path: '/organization/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/assistant': typeof AssistantRoute
+  '/contact': typeof ContactRoute
+  '/help': typeof HelpRoute
+  '/privacy': typeof PrivacyRoute
+  '/report': typeof ReportRoute
+  '/resources': typeof ResourcesRoute
+  '/support': typeof SupportRoute
+  '/organization/dashboard': typeof OrganizationDashboardRoute
+  '/organization/login': typeof OrganizationLoginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/assistant': typeof AssistantRoute
+  '/contact': typeof ContactRoute
+  '/help': typeof HelpRoute
+  '/privacy': typeof PrivacyRoute
+  '/report': typeof ReportRoute
+  '/resources': typeof ResourcesRoute
+  '/support': typeof SupportRoute
+  '/organization/dashboard': typeof OrganizationDashboardRoute
+  '/organization/login': typeof OrganizationLoginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/admin': typeof AdminRoute
+  '/assistant': typeof AssistantRoute
+  '/contact': typeof ContactRoute
+  '/help': typeof HelpRoute
+  '/privacy': typeof PrivacyRoute
+  '/report': typeof ReportRoute
+  '/resources': typeof ResourcesRoute
+  '/support': typeof SupportRoute
+  '/organization/dashboard': typeof OrganizationDashboardRoute
+  '/organization/login': typeof OrganizationLoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/assistant'
+    | '/contact'
+    | '/help'
+    | '/privacy'
+    | '/report'
+    | '/resources'
+    | '/support'
+    | '/organization/dashboard'
+    | '/organization/login'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/assistant'
+    | '/contact'
+    | '/help'
+    | '/privacy'
+    | '/report'
+    | '/resources'
+    | '/support'
+    | '/organization/dashboard'
+    | '/organization/login'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/assistant'
+    | '/contact'
+    | '/help'
+    | '/privacy'
+    | '/report'
+    | '/resources'
+    | '/support'
+    | '/organization/dashboard'
+    | '/organization/login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AdminRoute: typeof AdminRoute
+  AssistantRoute: typeof AssistantRoute
+  ContactRoute: typeof ContactRoute
+  HelpRoute: typeof HelpRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ReportRoute: typeof ReportRoute
+  ResourcesRoute: typeof ResourcesRoute
+  SupportRoute: typeof SupportRoute
+  OrganizationDashboardRoute: typeof OrganizationDashboardRoute
+  OrganizationLoginRoute: typeof OrganizationLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report': {
+      id: '/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organization/dashboard': {
+      id: '/organization/dashboard'
+      path: '/organization/dashboard'
+      fullPath: '/organization/dashboard'
+      preLoaderRoute: typeof OrganizationDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/organization/login': {
+      id: '/organization/login'
+      path: '/organization/login'
+      fullPath: '/organization/login'
+      preLoaderRoute: typeof OrganizationLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AdminRoute: AdminRoute,
+  AssistantRoute: AssistantRoute,
+  ContactRoute: ContactRoute,
+  HelpRoute: HelpRoute,
+  PrivacyRoute: PrivacyRoute,
+  ReportRoute: ReportRoute,
+  ResourcesRoute: ResourcesRoute,
+  SupportRoute: SupportRoute,
+  OrganizationDashboardRoute: OrganizationDashboardRoute,
+  OrganizationLoginRoute: OrganizationLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

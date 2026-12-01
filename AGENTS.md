@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep TanStack Start file-based routing and the root shared shell; the framework supplies navigation and SSR.
+- Keep this prototype frontend-only with React context and in-memory demonstration services; sensitive input must disappear on exit or reload and never enter persistence.
+- Separate translated interface copy, curated mock guidance and fictional provider data from screens so future backend integration can replace service adapters without altering safety contracts.

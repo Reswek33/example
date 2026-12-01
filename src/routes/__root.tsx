@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SafeHerProvider } from "@/features/safeher/context";
+import { SiteShell } from "@/features/safeher/shared";
 
 function NotFoundComponent() {
   return (
@@ -81,16 +83,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "SafeHer Ethiopia" },
+      {
+        name: "description",
+        content:
+          "Safety, support and justice. A survivor-centred demonstration platform for women in Ethiopia.",
+      },
+      { name: "author", content: "SafeHer Ethiopia" },
+      { property: "og:title", content: "SafeHer Ethiopia" },
+      { property: "og:description", content: "Every Woman Deserves Safety, Support and Justice." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;750&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,
@@ -124,7 +135,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SafeHerProvider>
+        <SiteShell>
+          <Outlet />
+        </SiteShell>
+      </SafeHerProvider>
     </QueryClientProvider>
   );
 }
