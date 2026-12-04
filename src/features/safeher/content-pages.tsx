@@ -10,7 +10,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/safeher-support-conversation.jpg.asset.json";
+import hero from "@/assets/safeher-coffee-ceremony.jpg.asset.json";
 import { useSafeHer } from "./context";
 import { Notice, PageIntro, SupportCards } from "./shared";
 import type { CopyKey } from "./i18n";
@@ -22,9 +22,9 @@ export function HomePage() {
         <img
           className="hero-image"
           src={hero.url}
-          alt="Two Ethiopian women sitting outdoors in a supportive conversation, one listening closely while the other speaks"
-          width={1800}
-          height={985}
+          alt="An Ethiopian woman in traditional white dress pouring coffee from a clay pot during a coffee ceremony"
+          width={1920}
+          height={1542}
         />
         <div className="site-container hero-content">
           <div className="hero-copy">

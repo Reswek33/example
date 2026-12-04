@@ -170,11 +170,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
               {t("demoNotice")}
               <br />
               <a
-                href="https://commons.wikimedia.org/wiki/File:Students_Meeting.jpg"
+                href="https://commons.wikimedia.org/wiki/File:Buna_(Ethiopian_coffee).jpg"
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                Home photo: “Students Meeting” by Nebiyu.s · Wikimedia Commons · CC BY-SA 4.0
+                Home photo: “Buna (Ethiopian coffee)” by Betselot Yergalem · Wikimedia Commons ·
+                CC BY-SA 4.0
               </a>
             </p>
             <Link to="/privacy" className="max-w-sm">
@@ -227,7 +228,7 @@ export function SupportCards() {
       {categories.map(({ key, description, icon: Icon }) => (
         <Link className="service-card" to="/support" search={{ category: key }} key={key}>
           <div className="service-icon">
-            <Icon className="size-23" />
+            <Icon className="size-6" />
           </div>
           <h3>{t(key)}</h3>
           <p>{t(description)}</p>
