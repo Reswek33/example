@@ -168,6 +168,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
               © 2026 SafeHer Ethiopia · Biruh-Enat Women’s Tech Innovation Hackathon
               <br />
               {t("demoNotice")}
+              <br />
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Students_Meeting.jpg"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Home photo: “Students Meeting” by Nebiyu.s · Wikimedia Commons · CC BY-SA 4.0
+              </a>
             </p>
             <Link to="/privacy" className="max-w-sm">
               {t("privacyReminder")}

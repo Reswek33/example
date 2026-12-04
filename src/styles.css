@@ -307,8 +307,40 @@ textarea {
   object-fit: cover;
   object-position: center 48%;
 }
+/* Soft wash so the headline stays readable over the photograph. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--hero-wash) 0%,
+    oklch(0.975 0.011 310 / 0.95) 34%,
+    oklch(0.975 0.011 310 / 0.6) 56%,
+    oklch(0.975 0.011 310 / 0) 80%
+  );
+}
+@media (max-width: 900px) {
+  .hero::after {
+    background:
+      linear-gradient(
+        180deg,
+        oklch(0.975 0.011 310 / 0.98) 0%,
+        oklch(0.975 0.011 310 / 0.95) 62%,
+        oklch(0.975 0.011 310 / 0.78) 100%
+      ),
+      linear-gradient(
+        90deg,
+        oklch(0.975 0.011 310 / 0.6) 0%,
+        oklch(0.975 0.011 310 / 0) 70%
+      );
+  }
+}
 .hero-content {
   position: relative;
+  z-index: 2;
   padding-top: 78px;
   padding-bottom: 64px;
 }
@@ -363,6 +395,10 @@ textarea {
   display: flex;
   gap: 5px;
   align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: color-mix(in oklab, var(--background) 88%, transparent);
 }
 .hero-trust svg {
   width: 13px;
