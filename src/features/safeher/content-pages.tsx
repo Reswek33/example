@@ -8,9 +8,10 @@ import {
   Check,
   HandHeart,
   MessageCircle,
+  CircleAlert,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/safeher-selected-portrait.jpg.asset.json";
+import hero from "@/assets/safeher-portrait-cutout.png.asset.json";
 import { useSafeHer } from "./context";
 import { Notice, PageIntro, SupportCards } from "./shared";
 import type { CopyKey } from "./i18n";
@@ -46,6 +47,9 @@ export function HomePage() {
                 </Link>
               </Button>
             </div>
+            <Button asChild className="emergency-button mt-4" variant="outline">
+              <Link to="/emergency"><CircleAlert />SOS / Emergency Help</Link>
+            </Button>
             <div className="hero-trust">
               <span>
                 <LockKeyhole />
@@ -64,7 +68,7 @@ export function HomePage() {
           <img
             className="hero-image"
             src={hero.url}
-            alt="A woman with braided hair sitting outdoors in a green field"
+            alt="Portrait of a woman with braided hair"
             width={736}
             height={915}
           />

@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { providers, seedReferrals, type Provider, type Referral } from "./demo-service";
 import { translate, type CopyKey, type Language } from "./i18n";
+import type { EmergencyReceipt } from "./emergency-service";
 interface SafeHerState {
   language: Language;
   setLanguage: (l: Language) => void;
@@ -12,6 +13,8 @@ interface SafeHerState {
   organizationId: string | null;
   setOrganizationId: (id: string | null) => void;
   clearSession: () => void;
+  emergencyReceipt: EmergencyReceipt | null;
+  setEmergencyReceipt: (receipt: EmergencyReceipt | null) => void;
 }
 const SafeHerContext = createContext<SafeHerState | null>(null);
 export function SafeHerProvider({ children }: { children: ReactNode }) {
@@ -22,9 +25,11 @@ export function SafeHerProvider({ children }: { children: ReactNode }) {
   const [referrals, setReferrals] = useState<Referral[]>(seedReferrals.map((r) => ({ ...r })));
   const [organizationId, setOrganizationId] = useState<string | null>(null);
   const [session, setSession] = useState(0);
+  const [emergencyReceipt, setEmergencyReceipt] = useState<EmergencyReceipt | null>(null);
   function clearSession() {
     setReferrals([]);
     setOrganizationId(null);
+    setEmergencyReceipt(null);
     setSession((v) => v + 1);
   }
   return (
@@ -40,6 +45,8 @@ export function SafeHerProvider({ children }: { children: ReactNode }) {
         organizationId,
         setOrganizationId,
         clearSession,
+        emergencyReceipt,
+        setEmergencyReceipt,
       }}
     >
       <div key={session}>{children}</div>

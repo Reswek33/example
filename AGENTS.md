@@ -33,3 +33,5 @@ use the editor.
 - Keep TanStack Start file-based routing and the root shared shell; the framework supplies navigation and SSR.
 - Keep this prototype frontend-only with React context and in-memory demonstration services; sensitive input must disappear on exit or reload and never enter persistence.
 - Separate translated interface copy, curated mock guidance and fictional provider data from screens so future backend integration can replace service adapters without altering safety contracts.
+- Keep emergency drafts page-local and retain only non-sensitive receipt metadata in context; never simulate responder status or notify providers in the frontend demonstration.
+- Gate emergency contact actions on non-fictional, independently verified entries with valid phone numbers, so demonstration examples cannot masquerade as live help.

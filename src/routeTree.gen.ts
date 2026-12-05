@@ -14,11 +14,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AssistantRouteImport } from './routes/assistant'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EmergencyRouteImport } from './routes/emergency'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReportRouteImport } from './routes/report'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as SupportRouteImport } from './routes/support'
+import { Route as EmergencyIndexRouteImport } from './routes/emergency.index'
+import { Route as EmergencyStatusRouteImport } from './routes/emergency.status'
 import { Route as OrganizationDashboardRouteImport } from './routes/organization.dashboard'
 import { Route as OrganizationLoginRouteImport } from './routes/organization.login'
 
@@ -47,6 +50,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmergencyRoute = EmergencyRouteImport.update({
+  id: '/emergency',
+  path: '/emergency',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HelpRoute = HelpRouteImport.update({
   id: '/help',
   path: '/help',
@@ -72,6 +80,16 @@ const SupportRoute = SupportRouteImport.update({
   path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EmergencyIndexRoute = EmergencyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => EmergencyRoute,
+} as any)
+const EmergencyStatusRoute = EmergencyStatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => EmergencyRoute,
+} as any)
 const OrganizationDashboardRoute = OrganizationDashboardRouteImport.update({
   id: '/organization/dashboard',
   path: '/organization/dashboard',
@@ -89,13 +107,16 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/assistant': typeof AssistantRoute
   '/contact': typeof ContactRoute
+  '/emergency': typeof EmergencyRouteWithChildren
   '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
   '/report': typeof ReportRoute
   '/resources': typeof ResourcesRoute
   '/support': typeof SupportRoute
+  '/emergency/status': typeof EmergencyStatusRoute
   '/organization/dashboard': typeof OrganizationDashboardRoute
   '/organization/login': typeof OrganizationLoginRoute
+  '/emergency/': typeof EmergencyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -108,8 +129,10 @@ export interface FileRoutesByTo {
   '/report': typeof ReportRoute
   '/resources': typeof ResourcesRoute
   '/support': typeof SupportRoute
+  '/emergency/status': typeof EmergencyStatusRoute
   '/organization/dashboard': typeof OrganizationDashboardRoute
   '/organization/login': typeof OrganizationLoginRoute
+  '/emergency': typeof EmergencyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -118,13 +141,16 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/assistant': typeof AssistantRoute
   '/contact': typeof ContactRoute
+  '/emergency': typeof EmergencyRouteWithChildren
   '/help': typeof HelpRoute
   '/privacy': typeof PrivacyRoute
   '/report': typeof ReportRoute
   '/resources': typeof ResourcesRoute
   '/support': typeof SupportRoute
+  '/emergency/status': typeof EmergencyStatusRoute
   '/organization/dashboard': typeof OrganizationDashboardRoute
   '/organization/login': typeof OrganizationLoginRoute
+  '/emergency/': typeof EmergencyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -134,13 +160,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/assistant'
     | '/contact'
+    | '/emergency'
     | '/help'
     | '/privacy'
     | '/report'
     | '/resources'
     | '/support'
+    | '/emergency/status'
     | '/organization/dashboard'
     | '/organization/login'
+    | '/emergency/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -153,8 +182,10 @@ export interface FileRouteTypes {
     | '/report'
     | '/resources'
     | '/support'
+    | '/emergency/status'
     | '/organization/dashboard'
     | '/organization/login'
+    | '/emergency'
   id:
     | '__root__'
     | '/'
@@ -162,13 +193,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/assistant'
     | '/contact'
+    | '/emergency'
     | '/help'
     | '/privacy'
     | '/report'
     | '/resources'
     | '/support'
+    | '/emergency/status'
     | '/organization/dashboard'
     | '/organization/login'
+    | '/emergency/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -177,6 +211,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AssistantRoute: typeof AssistantRoute
   ContactRoute: typeof ContactRoute
+  EmergencyRoute: typeof EmergencyRouteWithChildren
   HelpRoute: typeof HelpRoute
   PrivacyRoute: typeof PrivacyRoute
   ReportRoute: typeof ReportRoute
@@ -223,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/emergency': {
+      id: '/emergency'
+      path: '/emergency'
+      fullPath: '/emergency'
+      preLoaderRoute: typeof EmergencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/help': {
       id: '/help'
       path: '/help'
@@ -258,6 +300,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/emergency/': {
+      id: '/emergency/'
+      path: '/'
+      fullPath: '/emergency/'
+      preLoaderRoute: typeof EmergencyIndexRouteImport
+      parentRoute: typeof EmergencyRoute
+    }
+    '/emergency/status': {
+      id: '/emergency/status'
+      path: '/status'
+      fullPath: '/emergency/status'
+      preLoaderRoute: typeof EmergencyStatusRouteImport
+      parentRoute: typeof EmergencyRoute
+    }
     '/organization/dashboard': {
       id: '/organization/dashboard'
       path: '/organization/dashboard'
@@ -275,12 +331,27 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface EmergencyRouteChildren {
+  EmergencyStatusRoute: typeof EmergencyStatusRoute
+  EmergencyIndexRoute: typeof EmergencyIndexRoute
+}
+
+const EmergencyRouteChildren: EmergencyRouteChildren = {
+  EmergencyStatusRoute: EmergencyStatusRoute,
+  EmergencyIndexRoute: EmergencyIndexRoute,
+}
+
+const EmergencyRouteWithChildren = EmergencyRoute._addFileChildren(
+  EmergencyRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
   AssistantRoute: AssistantRoute,
   ContactRoute: ContactRoute,
+  EmergencyRoute: EmergencyRouteWithChildren,
   HelpRoute: HelpRoute,
   PrivacyRoute: PrivacyRoute,
   ReportRoute: ReportRoute,

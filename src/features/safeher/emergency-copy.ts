@@ -1,0 +1,17 @@
+export const emergencyCopy = {
+  title: "Are You in Immediate Danger?",
+  description: "Your safety comes first. You can use this section to request urgent assistance or find available emergency support.",
+  demoTitle: "Demonstration only — no emergency response is connected",
+  demoDescription: "No one monitors this form. No police, organizations, or emergency responders will receive your information or be notified. If you are in immediate danger, consider moving to safety if possible and contacting independently verified local emergency services or someone you trust.",
+  categories: { physical: "Physical Danger", sexual: "Sexual Violence", stalking: "Stalking and Threats", other: "Other Emergency" },
+  formTitle: "Emergency request",
+  optional: "Share only what feels safe. All personal details and location are optional.",
+  consent: "I understand this is a demonstration. My chosen category and any optional description, location, coordinates, contact method, and contact information are used only to create a local demo request. Nothing is shared with any person, police, or organization, and no assistance is dispatched.",
+  memory: "Your entries are cleared after submission or when you leave, reload, or use Quick Exit. Quick Exit cannot erase browser history or network records, or stop device monitoring.",
+  request: "Request Emergency Assistance",
+  find: "Find Emergency Support",
+  supportTitle: "Emergency support",
+  supportNote: "No verified emergency contacts are currently connected. The examples below are fictional and cannot provide emergency assistance. Verify local services independently before sharing information.",
+  receiptTitle: "Demo request created",
+  next: "This request remains Submitted in this demonstration. It will not be received, assigned, or reviewed by anyone, and no responders have been notified. Do not wait for assistance from this app. Use independently verified emergency services or a trusted person if safe.",
+} as const;

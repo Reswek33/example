@@ -14,6 +14,7 @@ import {
   Scale,
   HandHeart,
   ShieldCheck,
+  CircleAlert,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -85,10 +86,13 @@ const nav = [
   ["/about", "about"],
 ] as const;
 export function SiteShell({ children }: { children: ReactNode }) {
-  const { t } = useSafeHer();
+  const { t, setEmergencyReceipt } = useSafeHer();
   const [open, setOpen] = useState(false);
   const location = useLocation();
   useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    if (!location.pathname.startsWith("/emergency")) setEmergencyReceipt(null);
+  }, [location.pathname, setEmergencyReceipt]);
   return (
     <>
       <a href="#main-content" className="sr-only focus:not-sr-only">
@@ -120,10 +124,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
               ))}
             </nav>
             <LanguageSelect />
-            <Button asChild className="header-help" size="lg">
-              <Link to="/help">
-                {t("help")}
-                <ArrowRight />
+            <Button asChild className="emergency-nav emergency-button" size="sm">
+              <Link to="/emergency">
+                <CircleAlert />
+                <span className="emergency-nav-full">SOS / Emergency Help</span>
+                <span className="emergency-nav-short">SOS</span>
               </Link>
             </Button>
             <Button
@@ -139,6 +144,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </div>
           {open && (
             <nav className="mobile-nav" aria-label="Mobile navigation">
+              <Link to="/emergency">SOS / Emergency Help</Link>
               {nav.map(([path, key]) => (
                 <Link key={path} to={path}>
                   {t(key)}

@@ -8,3 +8,7 @@
 - [x] Test safety rules and verify primary flows on desktop and mobile.
 - [x] Use a real, credited Ethiopian photograph on the home page.
 - [x] Replace the home photo with the user-selected portrait, remove the background photo treatment, and pin navigation while scrolling.
+
+- [ ] Remove scenery from the selected portrait while preserving the original woman.
+- [ ] Add consent-based emergency demonstration form, status page, and fictional emergency support.
+- [ ] Verify emergency safety rules and desktop/mobile flows.
