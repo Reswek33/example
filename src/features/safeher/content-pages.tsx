@@ -10,7 +10,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import hero from "@/assets/safeher-coffee-ceremony.jpg.asset.json";
+import hero from "@/assets/safeher-selected-portrait.jpg.asset.json";
 import { useSafeHer } from "./context";
 import { Notice, PageIntro, SupportCards } from "./shared";
 import type { CopyKey } from "./i18n";
@@ -19,13 +19,6 @@ export function HomePage() {
   return (
     <>
       <section className="hero">
-        <img
-          className="hero-image"
-          src={hero.url}
-          alt="An Ethiopian woman in traditional white dress pouring coffee from a clay pot during a coffee ceremony"
-          width={1920}
-          height={1542}
-        />
         <div className="site-container hero-content">
           <div className="hero-copy">
             <div className="eyebrow">
@@ -68,6 +61,13 @@ export function HomePage() {
               </span>
             </div>
           </div>
+          <img
+            className="hero-image"
+            src={hero.url}
+            alt="A woman with braided hair sitting outdoors in a green field"
+            width={736}
+            height={915}
+          />
         </div>
       </section>
       <div className="trust-strip">

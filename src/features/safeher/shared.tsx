@@ -94,59 +94,61 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <a href="#main-content" className="sr-only focus:not-sr-only">
         Skip to content
       </a>
-      <div className="safety-bar">
-        <div className="site-container">
-          <span className="flex items-center gap-2">
-            <LockKeyhole className="size-3" />
-            {t("safetyBar")}
-          </span>
-          <div className="flex items-center gap-5">
-            <Link to="/privacy" className="privacy-mini">
-              {t("privacy")}
-            </Link>
-            <QuickExit />
+      <div className="site-navigation">
+        <div className="safety-bar">
+          <div className="site-container">
+            <span className="flex items-center gap-2">
+              <LockKeyhole className="size-3" />
+              {t("safetyBar")}
+            </span>
+            <div className="flex items-center gap-5">
+              <Link to="/privacy" className="privacy-mini">
+                {t("privacy")}
+              </Link>
+              <QuickExit />
+            </div>
           </div>
         </div>
+        <header className="site-header">
+          <div className="site-container nav-row">
+            <Brand />
+            <nav aria-label="Main navigation" className="desktop-nav">
+              {nav.map(([path, key]) => (
+                <Link key={path} to={path} activeOptions={{ exact: true }}>
+                  {t(key)}
+                </Link>
+              ))}
+            </nav>
+            <LanguageSelect />
+            <Button asChild className="header-help" size="lg">
+              <Link to="/help">
+                {t("help")}
+                <ArrowRight />
+              </Link>
+            </Button>
+            <Button
+              className="mobile-menu"
+              variant="ghost"
+              size="icon"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X /> : <Menu />}
+            </Button>
+          </div>
+          {open && (
+            <nav className="mobile-nav" aria-label="Mobile navigation">
+              {nav.map(([path, key]) => (
+                <Link key={path} to={path}>
+                  {t(key)}
+                </Link>
+              ))}
+              <Link to="/resources">{t("resources")}</Link>
+            </nav>
+          )}
+        </header>
       </div>
-      <header className="site-header">
-        <div className="site-container nav-row">
-          <Brand />
-          <nav aria-label="Main navigation" className="desktop-nav">
-            {nav.map(([path, key]) => (
-              <Link key={path} to={path} activeOptions={{ exact: true }}>
-                {t(key)}
-              </Link>
-            ))}
-          </nav>
-          <LanguageSelect />
-          <Button asChild className="header-help" size="lg">
-            <Link to="/help">
-              {t("help")}
-              <ArrowRight />
-            </Link>
-          </Button>
-          <Button
-            className="mobile-menu"
-            variant="ghost"
-            size="icon"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X /> : <Menu />}
-          </Button>
-        </div>
-        {open && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            {nav.map(([path, key]) => (
-              <Link key={path} to={path}>
-                {t(key)}
-              </Link>
-            ))}
-            <Link to="/resources">{t("resources")}</Link>
-          </nav>
-        )}
-      </header>
       <main id="main-content">{children}</main>
       <footer className="site-footer">
         <div className="site-container">
@@ -170,12 +172,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
               {t("demoNotice")}
               <br />
               <a
-                href="https://commons.wikimedia.org/wiki/File:Buna_(Ethiopian_coffee).jpg"
+                href="https://www.pinterest.com/mexo_g/ethiopian-beauty/"
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                Home photo: “Buna (Ethiopian coffee)” by Betselot Yergalem · Wikimedia Commons ·
-                CC BY-SA 4.0
+                Home photo source: Pinterest
               </a>
             </p>
             <Link to="/privacy" className="max-w-sm">
